@@ -2149,6 +2149,9 @@ main.tema-claro{background:#F3F3F1}
 <!-- HALLOWEEN 2026 · para quitar la decoración, borra estas dos líneas (y la carpeta halloween/) -->
 <link rel="stylesheet" href="./halloween/halloween.css">
 <script src="./halloween/halloween.js"></script>
+<!-- NAVIDAD 2026 · para quitar la decoración, borra estas dos líneas (y la carpeta navidad/) -->
+<link rel="stylesheet" href="./navidad/navidad.css">
+<script src="./navidad/navidad.js"></script>
 </head>
 <body>
 
@@ -2832,6 +2835,8 @@ main.tema-claro{background:#F3F3F1}
      ARRANQUE
      ═════════════════════════════════════════════════════════ */
   async function iniciar() {
+    /* Con la portada de Navidad no se piden las fotos ni el video */
+    if (document.documentElement.classList.contains('navidad')) { progreso.classList.add('terminado'); return; }
     /* En celular el robot es una imagen fija: no se pide nada */
     if (matchMedia('(max-width:860px)').matches) { progreso.classList.add('terminado'); return; }
 

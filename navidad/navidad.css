@@ -1,0 +1,39 @@
+/* ═══ Parque Central · Navidad 2026 ═══
+   Capa aparte: para quitarla, borra las dos líneas de navidad.css y navidad.js en index.html.
+   Todo depende de la clase "navidad" en <html>, que navidad.js pone solo hasta su fecha. */
+
+/* La portada normal (fotos, video e imagen del robot) descansa mientras tanto */
+.navidad .hero__video,.navidad .hero__lienzo,.navidad .hero__progreso,.navidad .hero__pista{display:none!important}
+.navidad .hero__figura{visibility:hidden}
+.navidad .hero__contenido{pointer-events:none}
+.navidad .hero__titulo{text-shadow:0 2px 22px rgba(0,0,0,.65)}
+.navidad .hero__velo{background:linear-gradient(90deg,rgba(0,0,0,.62),transparent 36%,transparent 62%,rgba(0,0,0,.74)),linear-gradient(180deg,rgba(0,0,0,.5),transparent 16%,transparent 78%,rgba(0,0,0,.85))!important}
+
+/* Fondo, árbol y Robi */
+.navidad{--rh:66%;--rb:10%;--rx:20px;--th:88%;--tb:11%;--tx:clamp(-345px,-23vw,-150px)}
+.nv{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.nv svg{position:absolute;display:block}
+.nv-fondo{inset:0;width:100%;height:100%}
+.nv-arbol{height:var(--th);bottom:var(--tb);left:50%;aspect-ratio:380/690;transform:translateX(-50%) translateX(var(--tx))}
+.nv-robi{position:absolute;left:50%;height:var(--rh);bottom:var(--rb);aspect-ratio:720/1110;transform:translateX(-56.5%) translateX(var(--rx));pointer-events:auto;cursor:pointer}
+.nv-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nv-titila{animation:nv-titila 2.6s ease-in-out infinite}
+@keyframes nv-titila{0%,100%{opacity:1}50%{opacity:.28}}
+.nv .nv-letrero{display:none}
+
+/* La lámpara se vuelve bola de Navidad */
+.navidad .v37-pantalla{background:none!important;border-radius:0;width:46px;left:-23px;top:22px;height:44px}
+.navidad .v37-pantalla::after{display:none}
+.navidad .v37-pantalla svg{position:absolute;left:0;top:0;width:46px;height:44px;overflow:visible}
+
+@media (max-width:860px){
+  .navidad{--rh:42%;--rb:18%;--rx:30px;--th:56%;--tb:21%;--tx:-128px}
+  .nv-fondo{top:-4%;height:105%}
+  .nv-pant{display:none}
+  .nv .nv-letrero{display:block;height:clamp(34px,calc(14.5svh - 60px),60px);aspect-ratio:280/80;left:min(calc(50% + var(--rx) + 4px),calc(100% - 112px));bottom:calc(var(--rb) + var(--rh) + 5px);transform:translateX(-50%)}
+  .navidad .lampara::before{width:20px!important;height:20px!important;margin-left:-10px!important;top:-9px!important;border-radius:50%!important;background:radial-gradient(circle at 34% 30%,#ff9a8f,#d81f26 46%,#8d0d14)!important;box-shadow:0 0 12px 2px rgba(216,31,38,.45)!important}
+}
+@media (max-width:860px) and (max-height:700px){
+  .navidad{--rh:37%;--th:50%}
+  .nv .nv-letrero{height:clamp(25px,calc(14.5svh - 57px),40px);bottom:calc(var(--rb) + var(--rh) + 2px)}
+}
