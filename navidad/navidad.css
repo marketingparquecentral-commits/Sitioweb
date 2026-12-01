@@ -15,7 +15,7 @@
 .nv svg{position:absolute;display:block}
 .nv-fondo{inset:0;width:100%;height:100%}
 .nv-arbol{height:var(--th);bottom:var(--tb);left:50%;aspect-ratio:380/690;transform:translateX(-50%) translateX(var(--tx))}
-.nv-robi{position:absolute;left:50%;height:var(--rh);bottom:var(--rb);aspect-ratio:720/1110;transform:translateX(-56.5%) translateX(var(--rx));pointer-events:auto;cursor:pointer}
+.nv-robi{position:absolute;left:50%;height:var(--rh);bottom:var(--rb);aspect-ratio:720/1110;transform:translateX(-56.5%) translateX(var(--rx));pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .nv-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nv-titila{animation:nv-titila 2.6s ease-in-out infinite}
 @keyframes nv-titila{0%,100%{opacity:1}50%{opacity:.28}}
@@ -29,6 +29,11 @@
 @media (max-width:860px){
   .navidad{--rh:42%;--rb:18%;--rx:30px;--th:56%;--tb:21%;--tx:-128px}
   .nv-fondo{top:-4%;height:105%}
+  /* la luz del mouse, ahora con el dedo */
+  .navidad .hero__luz{display:block!important}
+  .navidad .hero__foco{width:380px;height:380px;margin:-190px 0 0 -190px}
+  .navidad .hero{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .navidad.m-inicio,.navidad.m-inicio body{overscroll-behavior-y:contain}   /* que jugar con la luz no recargue la página */
   .nv-pant{display:none}
   .nv .nv-letrero{display:block;height:clamp(34px,calc(14.5svh - 60px),60px);aspect-ratio:280/80;left:min(calc(50% + var(--rx) + 4px),calc(100% - 112px));bottom:calc(var(--rb) + var(--rh) + 5px);transform:translateX(-50%)}
   .navidad .lampara::before{width:20px!important;height:20px!important;margin-left:-10px!important;top:-9px!important;border-radius:50%!important;background:radial-gradient(circle at 34% 30%,#ff9a8f,#d81f26 46%,#8d0d14)!important;box-shadow:0 0 12px 2px rgba(216,31,38,.45)!important}
