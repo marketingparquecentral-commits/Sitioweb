@@ -99,7 +99,6 @@
     function guirnalda(x0, y0, x1, y1, caida, n) { var mx = (x0 + x1) / 2, my = (y0 + y1) / 2 + caida, r = '<path d="M' + x0 + ' ' + y0 + 'Q' + mx + ' ' + my + ' ' + x1 + ' ' + y1 + '" stroke="#5a3e26" stroke-width="1.4" fill="none"/>', j; for (j = 1; j < n; j++) { var t = j / n, u = 1 - t; r += '<circle class="nv-titila" style="animation-delay:-' + f1(az(0, 4)) + 's" cx="' + f1(u * u * x0 + 2 * u * t * mx + t * t * x1) + '" cy="' + f1(u * u * y0 + 2 * u * t * my + t * t * y1 + 4) + '" r="11" fill="url(#m-b)"/>'; } return r; }
     /* noche, resplandor detrás de Robi y una guirnalda */
     h += '<ellipse cx="205" cy="470" rx="250" ry="290" fill="url(#m-g)"/>' + guirnalda(-20, 40, 395, 60, 70, 15);
-    h += rect(-200, 640, 775, 220, 'url(#m-s)') + '<path d="M-200 640H575" stroke="#fff" stroke-opacity=".08"/>';
 
     return '<svg class="nv-movil" viewBox="0 0 375 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + h + '</svg>';
   }

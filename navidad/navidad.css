@@ -54,10 +54,11 @@
   .navidad{--th:46%;--tb:19%;--tx:-118px}
   /* en celular la luz del dedo ilumina como siempre: resplandor naranja con su sombra, sin la capa de noche */
   .nv-osc,.nv-hueco{display:none}
-  .navidad .hero__sombra{display:block}
   .navidad .hero__foco{width:380px;height:380px;margin:-190px 0 0 -190px;background:radial-gradient(circle,rgba(245,130,31,.26) 0,rgba(245,130,31,.08) 45%,transparent 70%)}
   .navidad .hero{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-  .navidad.m-inicio,.navidad.m-inicio body{overscroll-behavior-y:contain}   /* que jugar con la luz no recargue la página */
+  /* en Inicio, deslizar sobre la portada solo mueve la luz: la pantalla se queda quieta */
+  .navidad.m-inicio,.navidad.m-inicio body{overscroll-behavior:none}
+  .navidad.m-inicio .hero{touch-action:none}
   .nv-pant{display:none}
   .nv .nv-letrero{display:block;aspect-ratio:320/246;height:clamp(96px,calc(40svh - 150px),270px);left:calc(50% + 26px);bottom:calc(var(--rb) + var(--rh) + 2px);transform:translateX(-50%)}
 }

@@ -12,7 +12,7 @@
   function luzConDedo(hero) {
     function mover(e) { var t = e.touches[0]; if (t && e.touches.length === 1) hero.dispatchEvent(new PointerEvent('pointermove', { clientX: t.clientX, clientY: t.clientY, bubbles: true, pointerType: 'touch' })); }
     function soltar() { hero.dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'touch' })); }
-    hero.addEventListener('touchstart', mover, { passive: true }); hero.addEventListener('touchmove', mover, { passive: true });
+    hero.addEventListener('touchstart', mover, { passive: true }); hero.addEventListener('touchmove', function (e) { if (html.classList.contains('m-inicio') && e.cancelable) e.preventDefault(); mover(e); }, { passive: false });
     hero.addEventListener('touchend', soltar, { passive: true }); hero.addEventListener('touchcancel', soltar, { passive: true });
   }
   function listo() { var l = document.getElementById('lienzo'); if (l) l.classList.add('activo'); }   /* avisa a la pantalla inicial que ya puede abrir */
